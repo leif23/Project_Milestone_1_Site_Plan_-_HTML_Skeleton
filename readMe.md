@@ -1,7 +1,73 @@
 
 
 
-<H1> </H1>
+
+
+
+
+<ul>
+    <li>Fixed heading hierarchy by changing h2 to h3  </li>
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+
+ </ul>
+
+
+
+
+
+
+Accessibility Fixes
+
+- Verified all pages using the WAVE accessibility evaluation tool.
+- Resolved all accessibility errors and achieved zero WAVE errors.
+- Ensured all text/background combinations pass WCAG AA contrast requirements.
+- Added proper form labels to improve screen reader accessibility.
+- Maintained a logical heading hierarchy with H1, H2, and H3 elements.
+- Added alternative text for informative images and used empty alt attributes for decorative images.
+
+Gestalt Principles
+
+- Similarity: Consistent colors, typography, buttons, and card styles are used throughout all pages to create a unified visual experience.
+- Proximity: Related content sections and project information are grouped together to improve readability and visual organization.
+
+Contact Form Accessibility
+
+- Added accessible labels for every form input.
+- Used semantic HTML form elements.
+- Included validation requirements for form fields.
+- Maintained sufficient contrast and keyboard accessibility throughout the form.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
