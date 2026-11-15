@@ -5,19 +5,6 @@
 
 
 
-<ul>
-    <li>Fixed heading hierarchy by changing h2 to h3  </li>
-    <li></li>
-    <li></li>
-    <li></li>
-    <li></li>
-
- </ul>
-
-
-
-
-
 
 Accessibility Fixes
 
