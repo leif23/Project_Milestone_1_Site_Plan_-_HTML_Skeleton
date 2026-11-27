@@ -1,186 +1,197 @@
+/* ==========================================
+   THEME VARIABLES
+========================================== */
+
+:root {
+    --matrix-bg: #0d0d0d;
+    --matrix-glow: #00ff41;
+    --matrix-dim: #008f11;
+    --matrix-text: #fafafa;
+    --header-height: 5rem;      /* used so the sticky header never covers a section */
+    --section-padding: 5rem 2rem;
+}
+
+/* ==========================================
+   BASE
+========================================== */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--header-height); /* nav links land below the header */
+}
 
 body {
     background-color: #000;
     color: #00FF33;
-    font-family: "fira code", monospace;
-    padding: 2rem 1rem; /* Fixed: Removed invalid comma */
+    font-family: "Fira Code", monospace;
     display: flex;
-    flex-direction: column; /* FIX: Forces layout elements into a single vertical column */
-    justify-content: flex-start; /* Aligns content from the top down */
+    flex-direction: column;
     align-items: center;
-    min-height: 100%;
-    margin-bottom: 100px;
-    scroll-behavior: smooth;
+    padding-bottom: 6rem;
 }
 
-/* --- Layout Structure Fixes --- */
-main, .terminal-body {
-    width: 100%;
-    max-width: 900px; /* Wraps your content inside a clean terminal column width */
-    display: flex;
-    flex-direction: column; /* Stacks all content blocks vertically inside main */
-    gap : 3rem; /* Adds generous spacing between sections */
-}
-
-/* Keeps columns from breaking inside sections */
-section, .hero-section, .projects-section, .grid-section {
+section {
     width: 100%;
 }
 
-/** logo img**/
-.logo-img {
-    height: 45px;
-    width: auto;
-    display: block;
-    filter: drop-shadow(0 0 4px rgba(51, 255, 102, 0.6));
-}
-
-/** Nav Matrix **/
-    /* Core Theme Variables */
-    :root {
-    --matrix-bg: #0d0d0d;
-    --matrix-glow: #00ff41;
-    --matrix-dim: #008f11;
-    --matrix-text: #fafafa;
-    }
-
+/* ==========================================
+   HEADER / NAV
+========================================== */
 
 .matrix-header {
-    position: fixed; /* Or sticky, but fixed guarantees it floats independently */
+    position: sticky;
     top: 0;
-    left: 0;
     width: 100%;
-    
-    /* Bring it to the absolute front layer */
-    z-index: 9999; 
-    
-    /* Ensure background isn't completely transparent */
-    background-color: #0d0d0d; 
-    
-    /* Keep your existing flex and matrix properties below */
+    min-height: var(--header-height);
+    z-index: 1000;
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 1rem 2rem;
-    border-bottom: 1px solid var(--matrix-dim);
-}
-
-
-
-    /* Sticky Header Wrapper */
-    .matrix-header {
-    position:sticky;
-    top: 0;
-    left: 0;
-    width: 100%;
-    z-index: 1000;
-    box-sizing: border-box;
     background-color: rgba(13, 13, 13, 0.95);
     backdrop-filter: blur(5px);
     border-bottom: 1px solid var(--matrix-dim);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1rem 2rem;
     box-shadow: 0 0 15px rgba(0, 255, 65, 0.1);
-    }
+}
 
-    /* Logo Design */
-    .logo {
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
     color: var(--matrix-glow);
     font-family: 'Courier New', Courier, monospace;
     font-weight: bold;
     letter-spacing: 2px;
-    }
+}
 
-    .system-status {
+.system-status {
     animation: blink 1.5s infinite;
-    margin-right: 5px;
-    }
+}
 
-    /* Navigation List */
-    .matrix-nav ul {
+.matrix-nav ul {
     display: flex;
     list-style: none;
     gap: 2rem;
-    margin: 0;
-    padding: 0;
-    }
+}
 
-    /* Navigation Links */
-    .nav-link {
+.nav-link {
     color: var(--matrix-text);
     text-decoration: none;
     font-family: 'Courier New', Courier, monospace;
     font-size: 0.95rem;
     text-transform: uppercase;
-    transition: all 0.3s ease;
     padding: 0.5rem 0.75rem;
     border: 1px solid transparent;
-    }
+    transition: all 0.3s ease;
+}
 
-    /* Hover & Active States */
-    .nav-link:hover, 
-    .nav-link.active {
+.nav-link:hover,
+.nav-link.active {
     color: var(--matrix-glow);
     border: 1px solid var(--matrix-glow);
     box-shadow: 0 0 8px var(--matrix-dim);
     background-color: rgba(0, 143, 17, 0.1);
-    }
-
-    /* Status Dot Blinking Animation */
-    @keyframes bink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.3; }
-    }
-/** Animation Typing **/
-.matrix-typing {
-    color: #33FF66;
-    font-size: 2.5rem;
-    font-weight: 700;
-    text-shadow: 0 0 10px rgba(51, 255, 102, 0.6);
-    display: inline-block;
-    white-space: nowrap;
-    overflow: hidden;
-    border-right: 3px solid #33FF66;
-
-    /* Fixed: Configured cleanly for exactly 12 characters ("Hi, I'm Leif") */
-    width: 12ch;                     
-    animation: 
-        type-effect 2s steps(12, end) forwards, 
-        blink-cursor 0.75s step-end infinite;
 }
 
-@keyframes type-effect {
-    from { width: 0; }
-    to { width: 19ch} /* Fixed: Keeps end point at 12 characters wide */
+.nav-link:focus-visible,
+.nav-toggle:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
 }
 
-@keyframes blink-cursor {
-    from, to { border-color: transparent }
-    50% { border-color: #33F666}
-
+/* Hamburger button: hidden on desktop */
+.nav-toggle {
+    display: none;
+    background: transparent;
+    border: 1px solid var(--matrix-glow);
+    color: var(--matrix-glow);
+    font-size: 1.4rem;
+    padding: 0.3rem 0.7rem;
+    cursor: pointer;
 }
 
+/* GitHub profile in the header */
+.github-card {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: #c8ffc8;
+    font-size: 0.9rem;
+}
 
-/* --- Welcome Section Frame --- */
-.welcome-section {
+.github-card img {
+    border-radius: 50%;
+    border: 1px solid var(--matrix-glow);
+    box-shadow: 0 0 8px var(--matrix-dim);
+}
+
+.github-name {
+    color: var(--matrix-glow);
+    text-decoration: none;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.github-name:hover,
+.github-name:focus-visible {
+    color: #fff;
+    text-shadow: 0 0 8px var(--matrix-glow);
+    outline: none;
+}
+
+.github-stats {
+    color: var(--matrix-dim);
+    font-size: 0.8rem;
+}
+
+/* ==========================================
+   SECTION SPACING (same rhythm everywhere)
+========================================== */
+
+.welcome-section,
+#Project-node,
+.matrix-section {
     min-height: 100vh;
+    padding: var(--section-padding);
+}
+
+.welcome-section {
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 4rem 2rem;
-    box-sizing: border-box;
-    background-color: #000;
-    }
+}
 
-/* --- Terminal Chassis Display --- */
+.matrix-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.matrix-section h2 {
+    margin-bottom: 1rem;
+}
+
+.matrix-container {
+    width: 100%;
+}
+
+.small-container {
+    max-width: 600px;
+}
+
+/* ==========================================
+   HOME / TERMINAL WINDOW
+========================================== */
+
 .terminal-container {
     width: 100%;
     max-width: 900px;
@@ -190,170 +201,24 @@ section, .hero-section, .projects-section, .grid-section {
     box-shadow: 0 0 25px rgba(0, 143, 17, 0.15);
     overflow: hidden;
     backdrop-filter: blur(8px);
-    }
-
-/* --- Window Window Options Header --- */
-.terminal-bar {
-    background: #141414;
-    padding: 0.85rem 1.2rem;
-    display: flex;
-    align-items: center;
-    border-bottom: 1px solid #005511;
-    }
-
-.window-dot {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    margin-right: 8px;
-    }
-.window-dot.red { background: #ff5f56; }
-.window-dot.yellow { background: #ffbd2e; }
-.window-dot.green { background: #27c93f; }
-
-.window-title {
-    color: #777;
-    font-family: 'Courier New', Courier, monospace;
-    font-size: 0.85rem;
-    margin-left: auto;
-    margin-right: auto;
-    letter-spacing: 1px;
-    }
-
-/* --- Core Screen Logic --- */
-.terminal-screen {
-    padding: 2.5rem;
-    font-family: 'Courier New', Courier, monospace;
-    color: #fafafa;
-    line-height: 1.7;
-
-    }
-
-/* --- Typographical System --- */
-.matrix-typing {
-    color: #00ff41;
-    font-size: 2.2rem;
-    margin-top: 0;
-    margin-bottom: 2rem;
-    letter-spacing: 2px;
-    font-weight: bold;
-    }
-
-.matrix-typing .prompt {
-    color: #ffffff;
-    animation: pulse 1.2s infinite;
-    }
-
-.matrix-text {
-    font-size: 1.05rem;
-    margin-bottom: 1.8rem;
-    color: #c8ffc8;
-    text-align:left;
-    }
-
-/* Green Terminal Comment Colors */
-.matrix-text.comment {
-    color: #008f11;
-    margin-bottom: 0.4rem;
-    font-weight: bold;
-    text-align: left;
-    
 }
-
-/* Text Element Glow Emphasizers */
-.glow-text {
-    color: #00ff41;
-    font-weight: bold;
-    text-shadow: 0 0 5px rgba(0, 255, 65, 0.3);
-}
-
-/* Footer Uplink Box Status */
-.status-box {
-    margin-top: 3rem;
-    padding: 1rem;
-    background: rgba(0, 255, 65, 0.04);
-    border: 1px dashed #008f11;
-    color: #00ff41;
-    font-weight: bold;
-    font-size: 0.9rem;
-    letter-spacing: 2px;
-    display: inline-block;
-    }
-
-.status-indicator {
-    animation: blink 1.5s infinite;
-    margin-right: 8px;
-    }
-
-/* --- Dynamic Animations Keyframes --- */
-@keyframes blink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.2; }
-    }
-
-@keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.5; }
-    }
-
-/* Responsive Scaling for Small Views */
-@media (max-width: 768px) {
-    .terminal-screen {
-        padding: 1.5rem;
-    }
-    .matrix-typing {
-        font-size: 25rem;
-    }
-    .matrix-text {
-        font-size: 0.95rem;
-    }
-}
-
-
-/* --- Project Nodes / Cards --- */
-
-/* ==========================================
-   PROJECT SECTION
-========================================== */
-
-#Project-node {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding-top: 4rem;
-    min-height: 100vh;
-    gap: 5rem;
-    box-sizing: border-box; 
-
-}
-
-/* ==========================================
-   TERMINAL HEADER
-========================================== */
 
 .terminal-bar {
-    width: 100%;
     display: flex;
     align-items: center;
     gap: 5px;
-
+    width: 100%;
     padding: 1rem 1.5rem;
-
+    background: rgba(0, 15, 0, 0.5);
     border: 1px solid #005511;
     border-radius: 12px;
-
-    background: rgba(0, 15, 0, 0.5);
     backdrop-filter: blur(6px);
 }
 
 .terminal-bar h2 {
     flex: 1;
     margin: 0;
-
     color: #00DD22;
-
     font-size: 2rem;
     text-transform: uppercase;
     letter-spacing: 3px;
@@ -363,34 +228,108 @@ section, .hero-section, .projects-section, .grid-section {
     width: 12px;
     height: 12px;
     border-radius: 50%;
+    margin-right: 8px;
 }
 
-.red {
-    background: #ff5f56;
+.red    { background: #ff5f56; }
+.yellow { background: #ffbd2e; }
+.green  { background: #27c93f; }
+
+.window-title {
+    margin: 0 auto;
+    color: #777;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
 }
 
-.yellow {
-    background: #ffbd2e;
+.terminal-screen {
+    padding: 2.5rem;
+    font-family: 'Courier New', Courier, monospace;
+    color: #fafafa;
+    line-height: 1.7;
 }
 
-.green {
-    background: #27c93f;
+/* Typing animation: "> Hello, I'm Leif" is 19 characters wide */
+.matrix-typing {
+    display: inline-block;
+    width: 19ch;
+    margin-bottom: 2rem;
+    overflow: hidden;
+    white-space: nowrap;
+    color: #00ff41;
+    font-size: 2.2rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px rgba(51, 255, 102, 0.6);
+    border-right: 3px solid #33FF66;
+    animation:
+        type-effect 2s steps(19, end) forwards,
+        blink-cursor 0.75s step-end infinite;
+}
+
+.matrix-typing .prompt {
+    color: #ffffff;
+    animation: pulse 1.2s infinite;
+}
+
+.matrix-text {
+    margin-bottom: 1.8rem;
+    color: #c8ffc8;
+    font-size: 1.05rem;
+    text-align: left;
+}
+
+.matrix-text.comment {
+    margin-bottom: 0.4rem;
+    color: #008f11;
+    font-weight: bold;
+}
+
+.glow-text {
+    color: #00ff41;
+    font-weight: bold;
+    text-shadow: 0 0 5px rgba(0, 255, 65, 0.3);
+}
+
+.status-box {
+    display: inline-block;
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background: rgba(0, 255, 65, 0.04);
+    border: 1px dashed #008f11;
+    color: #00ff41;
+    font-weight: bold;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+}
+
+.status-indicator {
+    margin-right: 8px;
+    animation: blink 1.5s infinite;
 }
 
 /* ==========================================
-   LAYOUT
+   PROJECTS
 ========================================== */
+
+#Project-node {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
 
 .project-flex-layout {
     display: flex;
+    align-items: flex-start;
     gap: 3rem;
     width: 100%;
-    align-items: flex-start;
 }
 
 .projects-column {
     flex: 2;
-
     display: flex;
     flex-direction: column;
     gap: 2rem;
@@ -399,28 +338,19 @@ section, .hero-section, .projects-section, .grid-section {
 .terminal-column {
     flex: 1;
     position: sticky;
-    top: 120px;
+    top: calc(var(--header-height) + 1rem);
 }
 
-/* ==========================================
-   PROJECT CARDS
-========================================== */
-
 .project-node {
+    position: relative;
     width: 100%;
     padding: 2rem;
-
+    overflow: hidden;
     color: #00DD22;
-
+    background: rgba(0, 20, 0, 0.25);
     border: 1px dashed #005511;
     border-radius: 12px;
-
-    background: rgba(0, 20, 0, 0.25);
     backdrop-filter: blur(6px);
-
-    position: relative;
-    overflow: hidden;
-
     transition:
         transform 0.3s ease,
         background 0.3s ease,
@@ -428,25 +358,15 @@ section, .hero-section, .projects-section, .grid-section {
         box-shadow 0.3s ease;
 }
 
-/* Glow Sweep */
-
+/* Glow sweep */
 .project-node::before {
     content: "";
-
     position: absolute;
     top: 0;
     left: -100%;
-
     width: 50%;
     height: 100%;
-
-    background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(0,255,100,0.2),
-        transparent
-    );
-
+    background: linear-gradient(90deg, transparent, rgba(0, 255, 100, 0.2), transparent);
     transition: left 0.5s ease;
 }
 
@@ -454,54 +374,35 @@ section, .hero-section, .projects-section, .grid-section {
     left: 125%;
 }
 
-/* ==========================================
-   IMAGES
-========================================== */
-
 .project-node img {
     width: 100%;
     height: 250px;
-
-    object-fit: cover;
-
-    border-radius: 8px;
-    border: 1px solid #005511;
-
     margin: 1rem 0;
+    object-fit: cover;
+    border: 1px solid #005511;
+    border-radius: 8px;
 }
 
-/* ==========================================
-   TEXT
-========================================== */
-
 .project-node h3 {
-    color: #00FF66;
     margin-bottom: 1rem;
+    color: #00FF66;
     font-size: 1.6rem;
 }
 
 .project-node p {
-    line-height: 1.7;
     margin-bottom: 1rem;
+    line-height: 1.7;
 }
-
-/* ==========================================
-   HOVER EFFECTS
-========================================== */
 
 .project-node:hover {
     transform: translateY(-8px);
-
     border-style: solid;
     border-color: #33FF66;
-
     background: rgba(0, 40, 0, 0.45);
-
     box-shadow:
-        0 0 10px rgba(51,255,102,.4),
-        0 0 25px rgba(51,255,102,.3),
-        0 0 50px rgba(51,255,102,.2);
-
+        0 0 10px rgba(51, 255, 102, 0.4),
+        0 0 25px rgba(51, 255, 102, 0.3),
+        0 0 50px rgba(51, 255, 102, 0.2);
     animation: card-flicker 0.4s linear infinite;
 }
 
@@ -510,159 +411,28 @@ section, .hero-section, .projects-section, .grid-section {
     animation: text-glitch 0.3s linear infinite;
 }
 
-/* ==========================================
-   GITHUB BUTTONS
-========================================== */
-
+/* Project GitHub buttons */
 .github-link {
     display: inline-block;
-
     margin-top: 1rem;
     padding: 0.8rem 1.2rem;
-
-    text-decoration: none;
-
     color: #00FF66;
+    text-decoration: none;
     border: 1px solid #00FF66;
     border-radius: 8px;
-
     transition: all 0.3s ease;
 }
 
 .github-link:hover {
     background: #00FF66;
     color: #000;
-
     box-shadow: 0 0 15px #00FF66;
 }
 
 /* ==========================================
-   GLITCH EFFECT
+   ABOUT
 ========================================== */
 
-@keyframes text-glitch {
-
-    0% {
-        text-shadow:
-            2px -1px 0 #ff0055,
-            -2px 1px 0 #00ff33;
-    }
-
-    25% {
-        text-shadow:
-            -2px 2px 0 #ff0055,
-             2px -2px 0 #00ffff;
-    }
-
-    50% {
-        text-shadow:
-             2px 1px 0 #00ffff,
-            -1px -1px 0 #ff0055;
-    }
-
-    75% {
-        text-shadow:
-            -2px -1px 0 #00ff33,
-             1px 2px 0 #00ffff;
-    }
-
-    100% {
-        text-shadow:
-             2px -1px 0 #ff0055,
-            -1px 1px 0 #00ffff;
-    }
-}
-
-@keyframes card-flicker {
-
-    0% {
-        opacity: 0.98;
-        box-shadow: 0 0 15px rgba(51,255,102,.5);
-    }
-
-    25% {
-        opacity: 1;
-        box-shadow: 0 0 8px rgba(51,255,102,.3);
-    }
-
-    50% {
-        opacity: 0.95;
-        box-shadow: 0 0 18px rgba(51,255,102,.6);
-    }
-
-    75% {
-        opacity: 1;
-        box-shadow: 0 0 10px rgba(51,255,102,.4);
-    }
-
-    100% {
-        opacity: 0.99;
-        box-shadow: 0 0 15px rgba(51,255,102,.5);
-    }
-}
-
-/* ==========================================
-    MOBILE
-========================================== */
-
-@media (max-width: 900px) {
-
-    .project-flex-layout {
-        flex-direction: column;
-    }
-
-    .terminal-column {
-        width: 100%;
-        position: static;
-    }
-
-    .terminal-bar h2 {
-        font-size: 1.25rem;
-    }
-
-    .project-node {
-        padding: 1.5rem;
-    }
-}
-
-
-
-
-
-
-
-
-
-
-
-/* Shared Section Layouts */
-.matrix-section {
-    min-height: 100vh;       /* Forces the section to be at least 100% of viewport height */
-    box-sizing: border-box;
-    padding: 4rem 2rem;      
-    
-    /* Flexbox automatically keeps your cards, terminals, and forms dead center */
-    display: flex;
-    flex-direction: column;
-    justify-content: center;  /* Centers content vertically */
-    align-items: center;      /* Centers content horizontally */
-    
-    max-width: 1000px;
-    margin: 0 auto;
-}
-
-/* Ensure individual section wrappers span fully inside the flex layout */
-.matrix-container {
-    width: 100%;
-    margin-top: 2rem; /* Reduced slightly to balance the layout inside 100vh */
-    }
-
-.small-container {
-    width: 100%;
-    max-width: 600px;
-}
-
-/* --- Terminal About Block --- */
 .terminal-window {
     background: rgba(0, 10, 0, 0.4);
     border: 1px solid var(--matrix-dim);
@@ -672,29 +442,29 @@ section, .hero-section, .projects-section, .grid-section {
 }
 
 .terminal-header {
-    background: #141414;
-    padding: 0.75rem 1rem;
     display: flex;
     align-items: center;
+    padding: 0.75rem 1rem;
+    background: #141414;
     border-bottom: 1px solid var(--matrix-dim);
 }
 
 .terminal-dot {
     width: 12px;
     height: 12px;
-    border-radius: 50%;
     margin-right: 6px;
+    border-radius: 50%;
 }
-.terminal-dot.red { background: #ff5f56; }
+
+.terminal-dot.red    { background: #ff5f56; }
 .terminal-dot.yellow { background: #ffbd2e; }
-.terminal-dot.green { background: #27c93f; }
+.terminal-dot.green  { background: #27c93f; }
 
 .terminal-title {
+    margin: 0 auto;
     color: #888;
     font-family: 'Courier New', Courier, monospace;
     font-size: 0.85rem;
-    margin-left: auto;
-    margin-right: auto;
 }
 
 .terminal-body {
@@ -705,16 +475,20 @@ section, .hero-section, .projects-section, .grid-section {
 }
 
 .prompt { color: var(--matrix-glow); font-weight: bold; }
-.cyan { color: #00ffff; }
-.response-text { margin: 0.5rem 0 2rem 1.5rem; color: #b3ffb3; }
+.cyan   { color: #00ffff; }
+
+.response-text {
+    margin: 0.5rem 0 1.5rem 1.5rem;
+    color: #b3ffb3;
+}
 
 .skills-list {
-    list-style: none;
-    padding-left: 1.5rem;
-    margin-top: 0.5rem;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 0.75rem;
+    margin-top: 0.5rem;
+    padding-left: 1.5rem;
+    list-style: none;
 }
 
 .skills-list li::before {
@@ -722,14 +496,17 @@ section, .hero-section, .projects-section, .grid-section {
     color: var(--matrix-glow);
 }
 
-/* --- Matrix Form Controls --- */
+/* ==========================================
+   CONTACT FORM
+========================================== */
+
 .matrix-form {
-    background: rgba(0, 10, 0, 0.3);
-    border: 1px dashed var(--matrix-dim);
-    padding: 2.5rem;
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
+    padding: 2.5rem;
+    background: rgba(0, 10, 0, 0.3);
+    border: 1px dashed var(--matrix-dim);
 }
 
 .form-group {
@@ -747,10 +524,10 @@ section, .hero-section, .projects-section, .grid-section {
 
 .matrix-form input,
 .matrix-form textarea {
+    padding: 0.75rem;
     background: #050505;
     border: 1px solid var(--matrix-dim);
     color: #fff;
-    padding: 0.75rem;
     font-family: 'Courier New', Courier, monospace;
     font-size: 1rem;
     transition: all 0.2s ease;
@@ -764,18 +541,31 @@ section, .hero-section, .projects-section, .grid-section {
     background: rgba(0, 20, 0, 0.2);
 }
 
-/* --- Submit Terminal Button --- */
+.matrix-form input[aria-invalid="true"],
+.matrix-form textarea[aria-invalid="true"] {
+    border-color: #ff5f56;
+}
+
+.error-message {
+    min-height: 1.1rem;
+    color: #ff5f56;
+    font-size: 0.85rem;
+}
+
+#form-status {
+    color: var(--matrix-glow);
+}
+
 .matrix-btn {
+    padding: 1rem;
     background: transparent;
     border: 1px solid var(--matrix-glow);
     color: var(--matrix-glow);
-    padding: 1rem;
     font-family: 'Courier New', Courier, monospace;
     font-weight: bold;
-    cursor: pointer;
     letter-spacing: 2px;
+    cursor: pointer;
     transition: all 0.2s ease;
-    margin-top: 0.5rem;
 }
 
 .matrix-btn:hover {
@@ -783,4 +573,119 @@ section, .hero-section, .projects-section, .grid-section {
     box-shadow: 0 0 12px var(--matrix-dim);
     color: #fff;
     border-color: #fff;
+}
+
+/* ==========================================
+   ANIMATIONS
+========================================== */
+
+@keyframes type-effect {
+    from { width: 0; }
+    to   { width: 19ch; }
+}
+
+@keyframes blink-cursor {
+    from, to { border-color: transparent; }
+    50%      { border-color: #33F666; }
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.2; }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.5; }
+}
+
+@keyframes text-glitch {
+    0%   { text-shadow:  2px -1px 0 #ff0055, -2px  1px 0 #00ff33; }
+    25%  { text-shadow: -2px  2px 0 #ff0055,  2px -2px 0 #00ffff; }
+    50%  { text-shadow:  2px  1px 0 #00ffff, -1px -1px 0 #ff0055; }
+    75%  { text-shadow: -2px -1px 0 #00ff33,  1px  2px 0 #00ffff; }
+    100% { text-shadow:  2px -1px 0 #ff0055, -1px  1px 0 #00ffff; }
+}
+
+@keyframes card-flicker {
+    0%   { opacity: 0.98; box-shadow: 0 0 15px rgba(51, 255, 102, 0.5); }
+    25%  { opacity: 1;    box-shadow: 0 0 8px  rgba(51, 255, 102, 0.3); }
+    50%  { opacity: 0.95; box-shadow: 0 0 18px rgba(51, 255, 102, 0.6); }
+    75%  { opacity: 1;    box-shadow: 0 0 10px rgba(51, 255, 102, 0.4); }
+    100% { opacity: 0.99; box-shadow: 0 0 15px rgba(51, 255, 102, 0.5); }
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 900px) {
+    .project-flex-layout {
+        flex-direction: column;
+    }
+
+    .terminal-column {
+        position: static;
+        width: 100%;
+    }
+
+    .terminal-bar h2 {
+        font-size: 1.25rem;
+    }
+
+    .project-node {
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    :root {
+        --section-padding: 4rem 1rem;
+    }
+
+    .terminal-screen {
+        padding: 1.5rem;
+    }
+
+    .matrix-typing {
+        font-size: 1.4rem;     /* was 25rem, which filled the whole screen */
+    }
+
+    .matrix-text {
+        font-size: 0.95rem;
+    }
+
+    .matrix-form {
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 700px) {
+    .matrix-header {
+        flex-wrap: wrap;
+        padding: 1rem;
+    }
+
+    .nav-toggle {
+        display: block;
+    }
+
+    .matrix-nav {
+        display: none;
+        width: 100%;
+    }
+
+    .matrix-nav.open {
+        display: block;
+    }
+
+    .matrix-nav ul {
+        flex-direction: column;
+        gap: 0.5rem;
+        padding-top: 1rem;
+    }
+
+    .github-stats {
+        display: none;
+    }
 }

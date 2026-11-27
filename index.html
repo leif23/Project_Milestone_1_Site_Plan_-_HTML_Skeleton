@@ -11,9 +11,13 @@
                 
             <header class="matrix-header">
                 <div class="logo">
-                    <span class="system-status">●</span> LEIF_PORTFOLIO
+                    <span class="system-status">●</span> 
+                    <div id="github-card" class="github-card" aria-live="polite"></div>
                 </div>
-                <nav class="matrix-nav">
+
+                <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation">☰</button>
+                <nav class="matrix-nav" id="main-nav">
+                    
                     <ul>
                     <li><a href="#home" class="nav-link active">Home</a></li>
                     <li><a href="#Project-node" class="nav-link">Projects</a></li>
@@ -22,8 +26,8 @@
                     </ul>
                 </nav>
             </header>
-
 </main>
+
 <section id="home" class="welcome-section">
     <div class="terminal-container">
     <!-- Window Title Control Bar -->
@@ -243,7 +247,8 @@
         </form>
     </div>
 </section>
-
-
+<div id="github-card" class="github-card" aria-live="polite"></div>
+        <script src="script.js"></script>
     </body>
+    
     </html>
