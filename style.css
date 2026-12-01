@@ -660,32 +660,129 @@ section {
     }
 }
 
+/* Sidebar-only pieces are hidden on desktop */
+.nav-close,
+.nav-backdrop,
+.logo-text {
+    display: none;
+}
+
+/* ==========================================
+   MOBILE SIDEBAR NAV (phones)
+========================================== */
+
 @media (max-width: 700px) {
     .matrix-header {
-        flex-wrap: wrap;
-        padding: 1rem;
+        flex-wrap: nowrap;
+        padding: 0.75rem 1rem;
+        backdrop-filter: none; /* a blur here would trap the fixed sidebar inside the header */
     }
 
+    /* Small brand label so the header is not empty while the profile is in the sidebar */
+    .logo-text {
+        display: inline;
+    }
+
+    /* GitHub profile at the top of the sidebar */
+    .matrix-nav .github-card {
+        flex-wrap: wrap;
+        gap: 0.5rem 0.75rem;
+        margin-bottom: 1.25rem;
+        padding-bottom: 1.25rem;
+        border-bottom: 1px solid var(--matrix-dim);
+    }
+
+    .matrix-nav .github-card img {
+        width: 48px;
+        height: 48px;
+    }
+
+    /* Burger sits at the far right of the header, logo stays left */
     .nav-toggle {
         display: block;
+        margin-left: auto;
     }
 
+    /* The nav turns into a sidebar that slides in from the right */
     .matrix-nav {
-        display: none;
-        width: 100%;
+        position: fixed;
+        top: 0;
+        right: 0;
+        z-index: 2;
+        width: min(280px, 80vw);
+        height: 100vh;
+        height: 100dvh;
+        padding: 5rem 1.25rem 2rem;
+        overflow-y: auto;
+        background: #0d0d0d;
+        border-left: 1px solid var(--matrix-dim);
+        box-shadow: -8px 0 30px rgba(0, 255, 65, 0.15);
+        transform: translateX(100%);
+        visibility: hidden;                       /* keeps hidden links out of Tab order */
+        transition: transform 0.3s ease, visibility 0s linear 0.3s;
     }
 
     .matrix-nav.open {
-        display: block;
+        transform: translateX(0);
+        visibility: visible;
+        transition: transform 0.3s ease, visibility 0s;
     }
 
     .matrix-nav ul {
         flex-direction: column;
-        gap: 0.5rem;
-        padding-top: 1rem;
+        gap: 0.75rem;
     }
 
-    .github-stats {
-        display: none;
+    .nav-link {
+        display: block;
+        padding: 0.9rem 1rem;
+    }
+
+    /* Close (X) button inside the sidebar */
+    .nav-close {
+        display: block;
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        padding: 0.3rem 0.7rem;
+        background: transparent;
+        border: 1px solid var(--matrix-glow);
+        color: var(--matrix-glow);
+        font-size: 1.2rem;
+        cursor: pointer;
+    }
+
+    .nav-close:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 2px;
+    }
+
+    /* Dark overlay behind the sidebar */
+    .nav-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        background: rgba(0, 0, 0, 0.65);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+    }
+
+    .nav-backdrop.show {
+        opacity: 1;
+        visibility: visible;
+        transition: opacity 0.3s ease, visibility 0s;
+    }
+
+    body.nav-open {
+        overflow: hidden;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .matrix-nav,
+    .nav-backdrop {
+        transition: none;
     }
 }

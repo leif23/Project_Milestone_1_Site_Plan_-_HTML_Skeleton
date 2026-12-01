@@ -1,254 +1,237 @@
-    <!DOCTYPE html>
-    <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="style.css"/>
-        <title>Leif Portfolio</title>
-    </head>
-    <body>
-            
-                
-            <header class="matrix-header">
-                <div class="logo">
-                    <span class="system-status">●</span> 
-                    <div id="github-card" class="github-card" aria-live="polite"></div>
-                </div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Leif Portfolio</title>
+</head>
+<body>
 
-                <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation">☰</button>
-                <nav class="matrix-nav" id="main-nav">
-                    
-                    <ul>
-                    <li><a href="#home" class="nav-link active">Home</a></li>
-                    <li><a href="#Project-node" class="nav-link">Projects</a></li>
-                    <li><a href="#about" class="nav-link">About</a></li>
-                    <li><a href="#contact" class="nav-link">Contact</a></li>
-                    </ul>
-                </nav>
-            </header>
-</main>
-
-<section id="home" class="welcome-section">
-    <div class="terminal-container">
-    <!-- Window Title Control Bar -->
-    <div class="terminal-bar">
-        <span class="window-dot red"></span>
-        <span class="window-dot yellow"></span>
-        <span class="window-dot green"></span>
-        <span class="window-title">system_init.sh</span>
-    </div>
-
-    <!-- Main Text Output Screen -->
-    <div class="terminal-screen">
-        <h1 class="matrix-typing"><span class="prompt"> > </span> Hello, I'm Leif</h1>
-        
-        <p class="matrix-text comment"> # Initialize profile narrative...</p>
-        <p class="matrix-text">
-            I am a full-stack engineer relaunching my development workflow. After taking a couple of years away from active coding, I am diving back in to sharpen my skills, deploy new application architectures, and build out this active workspace.
-        </p>
-
-        <p class="matrix-text comment"># Core Stack Inventory</p>
-        
-        <p class="matrix-text">
-            I possess a robust full-stack foundation refined through multiple intensive tracks. My experience spans core frontend engineering workflows—including 
-            <strong class="glow-text">HTML, CSS, JavaScript, React, Node.js, Express.js, and MongoDB</strong>
-            —alongside deep specialization in performant backends driven by <strong class="glow-text">Python, Flask, Django, and MySQL
-            </strong>.
-        </p>
-
-        <p class="matrix-text comment"># Advanced Studies & Specializations</p>
-        <p class="matrix-text">
-            Currently, I am expanding my runtime parameters by studying 
-            <strong class="glow-text">Cybersecurity and Networking</strong>. 
-            As I construct new deployment pipelines, I am actively focusing on strategically integrating AI assistance directly into my engineering workflows.
-        </p>
-
-        <div class="status-box">
-            <span class="status-indicator">●</span> SYSTEM STATUS: ACTIVE_DEVELOPMENT_ONLINE
+    <!-- HEADER -->
+    <header class="matrix-header">
+        <div class="logo">
+            <span class="system-status">●</span>
+            <!-- GitHub profile (filled in by script.js) -->
+            <div id="github-card" class="github-card" aria-live="polite"></div>
+            <!-- Only shown on phones, where the GitHub profile moves into the sidebar -->
+            <span class="logo-text">LEIF_PORTFOLIO</span>
         </div>
-    </div>
-    </div>
-</section>
 
+        <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">☰</button>
+        <nav class="matrix-nav" id="main-nav" aria-label="Main">
+            <button class="nav-close" type="button" aria-label="Close menu">✕</button>
+            <ul>
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#Project-node" class="nav-link">Projects</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+        </nav>
+
+        <!-- Dark overlay behind the mobile sidebar -->
+        <div class="nav-backdrop"></div>
+    </header>
+
+    <!-- HOME SECTION -->
+    <section id="home" class="welcome-section">
+        <div class="terminal-container">
+
+            <!-- Window Title Control Bar -->
+            <div class="terminal-bar">
+                <span class="window-dot red"></span>
+                <span class="window-dot yellow"></span>
+                <span class="window-dot green"></span>
+                <span class="window-title">system_init.sh</span>
+            </div>
+
+            <!-- Main Text Output Screen -->
+            <div class="terminal-screen">
+                <h1 class="matrix-typing"><span class="prompt"> > </span> Hello, I'm Leif</h1>
+
+                <p class="matrix-text comment"># Initialize profile narrative...</p>
+                <p class="matrix-text">
+                    I am a full-stack engineer relaunching my development workflow. After taking a couple of years away from active coding, I am diving back in to sharpen my skills, deploy new application architectures, and build out this active workspace.
+                </p>
+
+                <p class="matrix-text comment"># Core Stack Inventory</p>
+                <p class="matrix-text">
+                    I possess a robust full-stack foundation refined through multiple intensive tracks. My experience spans core frontend engineering workflows—including
+                    <strong class="glow-text">HTML, CSS, JavaScript, React, Node.js, Express.js, and MongoDB</strong>
+                    —alongside deep specialization in performant backends driven by
+                    <strong class="glow-text">Python, Flask, Django, and MySQL</strong>.
+                </p>
+
+                <p class="matrix-text comment"># Advanced Studies & Specializations</p>
+                <p class="matrix-text">
+                    Currently, I am expanding my runtime parameters by studying
+                    <strong class="glow-text">Cybersecurity and Networking</strong>.
+                    As I construct new deployment pipelines, I am actively focusing on strategically integrating AI assistance directly into my engineering workflows.
+                </p>
+
+                <div class="status-box">
+                    <span class="status-indicator">●</span> SYSTEM STATUS: ACTIVE_DEVELOPMENT_ONLINE
+                </div>
+            </div>
+        </div>
+    </section>
 
     <!-- PROJECTS SECTION -->
+    <section id="Project-node">
 
-<section id="Project-node">
-
-    <!-- Terminal Header -->
-    <div class="terminal-bar">
-        <h2>// System_Archive: Deployments</h2>
-
-        <span class="window-dot red"></span>
-        <span class="window-dot yellow"></span>
-        <span class="window-dot green"></span>
-    </div>
-
-    <!-- Main Layout -->
-    <div class="project-flex-layout">
-
-        <!-- Projects Column -->
-        <div class="projects-column">
-
-            <!-- Project 1 -->
-            <article class="project-node">
-                <h3>Kusina POS</h3>
-
-                <img
-                    src="https://via.placeholder.com/400x250"
-                    alt="">
-
-                <p>
-                    A Point of Sale application built for a local restaurant,
-                    designed to manage orders, inventory, and sales efficiently.
-                </p>
-
-                <p>
-                    <strong>Technologies Used:</strong>
-                    Python, Tkinter, MySQL
-                </p>
-            </article>
-
-            <!-- Project 2 -->
-            <article class="project-node">
-                <h3>Books</h3>
-
-                <img
-                    src="https://via.placeholder.com/400x250"
-                    alt="">
-
-                <p>
-                    A full-stack web application that allows users to manage
-                    favorite books and discover new titles.
-                </p>
-
-                <p>
-                    <strong>Technologies Used:</strong>
-                    Python, Flask, Django, MySQL
-                </p>
-
-                <p>
-                    This project showcases my backend development skills,
-                    database management, and web application design.
-                </p>
-
-                <a
-                    class="github-link"
-                    href="https://github.com/leif23/Books-Solo-Project"
-                    target="_blank">
-                    View on GitHub
-                </a>
-            </article>
-
-            <!-- Project 3 -->
-            <article class="project-node">
-                <h3>Graduating in Life</h3>
-
-                <img
-                    src="https://via.placeholder.com/400x250"
-                    alt="">
-
-                <p>
-                    An event-planning application designed for assisted living
-                    communities and senior centers.
-                </p>
-
-                <p>
-                    <strong>Technologies Used:</strong>
-                    HTML, CSS, Python, Flask, MySQL
-                </p>
-
-                <p>
-                    My contribution focused on database architecture,
-                    implementation, and data management.
-                </p>
-
-                <a
-                    class="github-link"
-                    href="https://github.com/etherealsaguaro/Graduating-In-Life"
-                    target="_blank">
-                    View on GitHub
-                </a>
-            </article>
-
+        <!-- Terminal Header -->
+        <div class="terminal-bar">
+            <h2>// System_Archive: Deployments</h2>
+            <span class="window-dot red"></span>
+            <span class="window-dot yellow"></span>
+            <span class="window-dot green"></span>
         </div>
 
-        <!-- Right Side Terminal -->
-        <aside class="terminal-column">
+        <!-- Main Layout -->
+        <div class="project-flex-layout">
 
-            <div class="project-node">
+            <!-- Projects Column -->
+            <div class="projects-column">
 
-                <h3>System Log</h3>
+                <!-- Project 1 -->
+                <article class="project-node">
+                    <h3>Kusina POS</h3>
+                    <img src="https://via.placeholder.com/400x250" alt="">
+                    <p>
+                        A Point of Sale application built for a local restaurant,
+                        designed to manage orders, inventory, and sales efficiently.
+                    </p>
+                    <p>
+                        <strong>Technologies Used:</strong>
+                        Python, Tkinter, MySQL
+                    </p>
+                </article>
 
-                <p>> STATUS: ONLINE</p>
-                <p>> ONGOING PROJECTS: 1</p>
-                <p>> PROJECTS DONE: 2</p>
-                <p>> STACK: Python / Flask / MySQL</p>
-                <p>> ROLE: Full-Stack Developer</p>
-                <p>> LOCATION: Yonkers, NY</p>
-                <p>> OBJECTIVE: Building scalable web applications.</p>
+                <!-- Project 2 -->
+                <article class="project-node">
+                    <h3>Books</h3>
+                    <img src="https://via.placeholder.com/400x250" alt="">
+                    <p>
+                        A full-stack web application that allows users to manage
+                        favorite books and discover new titles.
+                    </p>
+                    <p>
+                        <strong>Technologies Used:</strong>
+                        Python, Flask, Django, MySQL
+                    </p>
+                    <p>
+                        This project showcases my backend development skills,
+                        database management, and web application design.
+                    </p>
+                    <a class="github-link" href="https://github.com/leif23/Books-Solo-Project" target="_blank" rel="noopener noreferrer">
+                        View on GitHub
+                    </a>
+                </article>
+
+                <!-- Project 3 -->
+                <article class="project-node">
+                    <h3>Graduating in Life</h3>
+                    <img src="https://via.placeholder.com/400x250" alt="">
+                    <p>
+                        An event-planning application designed for assisted living
+                        communities and senior centers.
+                    </p>
+                    <p>
+                        <strong>Technologies Used:</strong>
+                        HTML, CSS, Python, Flask, MySQL
+                    </p>
+                    <p>
+                        My contribution focused on database architecture,
+                        implementation, and data management.
+                    </p>
+                    <a class="github-link" href="https://github.com/etherealsaguaro/Graduating-In-Life" target="_blank" rel="noopener noreferrer">
+                        View on GitHub
+                    </a>
+                </article>
 
             </div>
 
-        </aside>
+            <!-- Right Side Terminal -->
+            <aside class="terminal-column">
+                <div class="project-node">
+                    <h3>System Log</h3>
+                    <p>&gt; STATUS: ONLINE</p>
+                    <p>&gt; ONGOING PROJECTS: 1</p>
+                    <p>&gt; PROJECTS DONE: 2</p>
+                    <p>&gt; STACK: Python / Flask / MySQL</p>
+                    <p>&gt; ROLE: Full-Stack Developer</p>
+                    <p>&gt; LOCATION: Yonkers, NY</p>
+                    <p>&gt; OBJECTIVE: Building scalable web applications.</p>
+                </div>
+            </aside>
 
-    </div>
-
-</section>
+        </div>
+    </section>
 
     <!-- ABOUT SECTION -->
-<section id="about" class="matrix-section">
-    <h2>// System_Manifest: About_Me</h2>
-    <div class="matrix-container">
-    <div class="terminal-window">
-        <div class="terminal-header">
-        <span class="terminal-dot red"></span>
-        <span class="terminal-dot yellow"></span>
-        <span class="terminal-dot green"></span>
-        <span class="terminal-title">identity_profile.sh</span>
-        </div>
-        <div class="terminal-body">
-        <p><span class="prompt">></span> <span class="cyan">cat</span> self_description.txt</p>
-        <p class="response-text">I am a full-stack developer specializing in building clean web architectures and network integrations. Deeply focused on system efficiency, minimal layouts, and building performant backend engines like the Kusina POS framework.</p>
-        
-        <p><span class="prompt">></span> <span class="cyan">ls</span> core_skills/</p>
-        <ul class="skills-list">
-            <li>Python / Django</li>
-            <li>HTML5 / Pure CSS</li>
-            <li>Git & Version Control</li>
-            <li>Database Architecture</li>
-        </ul>
-        </div>
-    </div>
-    </div>
-</section>
+    <section id="about" class="matrix-section">
+        <h2>// System_Manifest: About_Me</h2>
+        <div class="matrix-container">
+            <div class="terminal-window">
+                <div class="terminal-header">
+                    <span class="terminal-dot red"></span>
+                    <span class="terminal-dot yellow"></span>
+                    <span class="terminal-dot green"></span>
+                    <span class="terminal-title">identity_profile.sh</span>
+                </div>
+                <div class="terminal-body">
+                    <p><span class="prompt">&gt;</span> <span class="cyan">cat</span> self_description.txt</p>
+                    <p class="response-text">I am a full-stack developer specializing in building clean web architectures and network integrations. Deeply focused on system efficiency, minimal layouts, and building performant backend engines like the Kusina POS framework.</p>
 
-<!-- CONTACT SECTION -->
-<section id="contact" class="matrix-section">
-    <h2>// Establish_Uplink: Contact</h2>
-    <div class="matrix-container small-container">
-        <form class="matrix-form" action="#" method="POST">
-        <div class="form-group">
-            <label for="name">_IDENTIFIER:</label>
-            <input type="text" id="name" name="name" required placeholder="Enter name...">
+                    <p><span class="prompt">&gt;</span> <span class="cyan">ls</span> core_skills/</p>
+                    <ul class="skills-list">
+                        <li>Python / Django</li>
+                        <li>HTML5 / Pure CSS</li>
+                        <li>Git &amp; Version Control</li>
+                        <li>Database Architecture</li>
+                    </ul>
+                </div>
+            </div>
         </div>
-        
-        <div class="form-group">
-        <label for="email">_COMM_ROUTE:</label>
-        <input type="email" id="email" name="email" required placeholder="Enter email address...">
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="matrix-section">
+        <h2>// Establish_Uplink: Contact</h2>
+        <div class="matrix-container small-container">
+            <form class="matrix-form" action="#" method="POST" novalidate>
+
+                <div class="form-group">
+                    <label for="name">_IDENTIFIER:</label>
+                    <input type="text" id="name" name="name" required placeholder="Enter name..." aria-describedby="name-error">
+                    <span class="error-message" id="name-error" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">_COMM_ROUTE:</label>
+                    <input type="email" id="email" name="email" required placeholder="Enter email address..." aria-describedby="email-error">
+                    <span class="error-message" id="email-error" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">_SUBJECT:</label>
+                    <input type="text" id="subject" name="subject" required placeholder="Enter subject..." aria-describedby="subject-error">
+                    <span class="error-message" id="subject-error" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">_TRANSMISSION:</label>
+                    <textarea id="message" name="message" rows="5" required placeholder="Type your message here..." aria-describedby="message-error"></textarea>
+                    <span class="error-message" id="message-error" role="alert"></span>
+                </div>
+
+                <button type="submit" class="matrix-btn">EXECUTE_TRANSMIT</button>
+                <p id="form-status" role="status"></p>
+
+            </form>
         </div>
-        
-        <div class="form-group">
-            <label for="message">_TRANSMISSION:</label>
-            <textarea id="message" name="message" rows="5" required placeholder="Type your message here..."></textarea>
-        </div>
-        
-        <button type="submit" class="matrix-btn">EXECUTE_TRANSMIT</button>
-        </form>
-    </div>
-</section>
-<div id="github-card" class="github-card" aria-live="polite"></div>
-        <script src="script.js"></script>
-    </body>
-    
-    </html>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

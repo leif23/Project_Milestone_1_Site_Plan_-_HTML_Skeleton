@@ -2,23 +2,74 @@
 // 1. DOM INTERACTION: Mobile nav toggle
 // ==========================================
 const navToggle = document.querySelector('.nav-toggle');
+const navClose = document.querySelector('.nav-close');
+const navBackdrop = document.querySelector('.nav-backdrop');
 const mainNav = document.querySelector('#main-nav');
+const mobileQuery = window.matchMedia('(max-width: 700px)');
 
+// Opens or closes the mobile sidebar (CSS does the sliding)
 function setNav(open) {
     mainNav.classList.toggle('open', open);
+    navBackdrop.classList.toggle('show', open);
+    document.body.classList.toggle('nav-open', open); // stops the page scrolling behind the sidebar
     navToggle.setAttribute('aria-expanded', String(open));
 }
 
 navToggle.addEventListener('click', () => {
-    setNav(!mainNav.classList.contains('open'));
+    setNav(true);
+    navClose.focus(); // keyboard users land inside the sidebar
 });
 
-// Close the menu with Escape (keyboard accessibility)
+navClose.addEventListener('click', () => {
+    setNav(false);
+    navToggle.focus();
+});
+
+// Clicking the dark area outside the sidebar closes it
+navBackdrop.addEventListener('click', () => setNav(false));
+
+// Keyboard: Escape closes the sidebar, and Tab stays inside it while it is open
 document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && mainNav.classList.contains('open')) {
+    if (!mainNav.classList.contains('open')) return;
+
+    if (e.key === 'Escape') {
         setNav(false);
         navToggle.focus();
+        return;
     }
+
+    if (e.key === 'Tab') {
+        const items = mainNav.querySelectorAll('a, button');
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+        }
+    }
+});
+
+// On phones the GitHub profile lives at the top of the sidebar; on larger screens it sits in the header
+const navProfile = document.querySelector('#github-card');
+const logoArea = document.querySelector('.logo');
+
+function placeProfile(isMobile) {
+    if (isMobile) {
+        mainNav.insertBefore(navProfile, mainNav.querySelector('ul'));
+    } else {
+        logoArea.append(navProfile);
+    }
+}
+
+placeProfile(mobileQuery.matches);
+
+// If the window crosses the phone breakpoint, move the profile and reset the sidebar
+mobileQuery.addEventListener('change', (e) => {
+    if (!e.matches) setNav(false);
+    placeProfile(e.matches);
 });
 
 // Close the menu after clicking a link
@@ -32,9 +83,14 @@ document.querySelectorAll('.nav-link').forEach((link) => {
 const form = document.querySelector('.matrix-form');
 const formStatus = document.querySelector('#form-status');
 
+// Paste your Formspree form URL here, for example: 'https://formspree.io/f/abcdwxyz'
+// While it still says YOUR_FORM_ID, nothing is emailed (the form only shows the message).
+const FORM_ENDPOINT = 'https://formspree.io/f/YOUR_FORM_ID';
+
 const fields = [
     { id: 'name', message: 'Please enter your name.' },
     { id: 'email', message: 'Please enter your email address.', invalidMessage: 'Please enter a valid email address.' },
+    { id: 'subject', message: 'Please enter a subject.' },
     { id: 'message', message: 'Please enter a message.' },
 ];
 
@@ -67,7 +123,7 @@ function validateField(field) {
     return true;
 }
 
-form.addEventListener('submit', (e) => {
+form.addEventListener('submit', async (e) => {
     e.preventDefault();
     formStatus.textContent = '';
 
@@ -84,15 +140,50 @@ form.addEventListener('submit', (e) => {
         return;
     }
 
-    formStatus.textContent = '> TRANSMISSION_SENT: Thanks for reaching out!';
-    form.reset();
+    // Not connected yet: keep the old demo behavior so nothing looks broken
+    if (FORM_ENDPOINT.includes('YOUR_FORM_ID')) {
+        console.warn('Contact form is not connected to an email service yet.');
+        formStatus.textContent = '> TRANSMISSION_SENT: Thanks for reaching out!';
+        form.reset();
+        return;
+    }
+
+    // Send the message to Formspree, which emails it to you
+    const submitButton = form.querySelector('button[type="submit"]');
+    submitButton.disabled = true;
+    formStatus.textContent = '> Sending...';
+
+    try {
+        const response = await fetch(FORM_ENDPOINT, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { Accept: 'application/json' },
+        });
+        if (!response.ok) {
+            throw new Error('Form service responded with status ' + response.status);
+        }
+        formStatus.textContent = '> TRANSMISSION_SENT: Thanks for reaching out!';
+        form.reset();
+    } catch (error) {
+        formStatus.textContent = '> ERROR: Message could not be sent. Please try again later.';
+        console.error(error);
+    } finally {
+        submitButton.disabled = false;
+    }
 });
 
-// Clear the error as soon as the user corrects the field
+// Clear the error automatically as soon as the user starts correcting the field
 fields.forEach((field) => {
     const input = document.querySelector('#' + field.id);
     input.addEventListener('input', () => {
         if (input.getAttribute('aria-invalid') === 'true') {
+            clearError(input);
+        }
+    });
+
+    // Re-check the format when the user leaves the field
+    input.addEventListener('blur', () => {
+        if (input.value.trim() !== '') {
             validateField(field);
         }
     });
@@ -104,7 +195,7 @@ fields.forEach((field) => {
 const githubCard = document.querySelector('#github-card');
 
 async function loadGitHubProfile(username) {
-    githubCard.textContent = '> Fetching GitHub profile...';
+    githubCard.textContent = '> loading...';
 
     try {
         const response = await fetch('https://api.github.com/users/' + username);
@@ -113,37 +204,43 @@ async function loadGitHubProfile(username) {
         }
         const data = await response.json();
 
-        // Build the card with textContent (safe, no raw HTML injection)
+        // Build the compact header card with textContent (safe, no raw HTML injection)
         githubCard.textContent = '';
 
         const avatar = document.createElement('img');
         avatar.src = data.avatar_url;
-        avatar.alt = 'GitHub avatar for ' + data.login;
-        avatar.width = 80;
-        avatar.height = 80;
-
-        const info = document.createElement('div');
-
-        const name = document.createElement('h3');
-        name.textContent = data.name || data.login;
-
-        const stats = document.createElement('p');
-        stats.textContent = '> PUBLIC_REPOS: ' + data.public_repos + '  |  FOLLOWERS: ' + data.followers;
+        avatar.alt = '';
+        avatar.width = 36;
+        avatar.height = 36;
 
         const link = document.createElement('a');
         link.href = data.html_url;
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
-        link.className = 'github-link';
-        link.textContent = 'View GitHub Profile';
+        link.className = 'github-name';
+        link.textContent = data.login;
+        link.setAttribute('aria-label', 'GitHub profile for ' + (data.name || data.login) + ', ' + data.public_repos + ' public repositories');
 
-        info.append(name, stats, link);
-        githubCard.append(avatar, info);
+        const stats = document.createElement('span');
+        stats.className = 'github-stats';
+        stats.textContent = data.public_repos + ' repos';
+
+        githubCard.append(avatar, link, stats);
     } catch (error) {
-        githubCard.textContent = '> ERROR: Could not load GitHub profile. Please try again later.';
+        // Error handling: fall back to a plain link so the header never looks broken
+        githubCard.textContent = '';
+        const fallback = document.createElement('a');
+        fallback.href = 'https://github.com/' + username;
+        fallback.target = '_blank';
+        fallback.rel = 'noopener noreferrer';
+        fallback.className = 'github-name';
+        fallback.textContent = username;
+        githubCard.append(fallback);
         console.error(error);
     }
 }
+
+loadGitHubProfile('leif23');
 
 // ==========================================
 // 4. ACTIVE NAV LINK (follows scroll + clicks)
@@ -183,5 +280,3 @@ navLinks.forEach((link) => {
         setActiveLink(link.getAttribute('href').slice(1));
     });
 });
-
-loadGitHubProfile('leif23');
