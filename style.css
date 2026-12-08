@@ -316,35 +316,55 @@ section {
 #Project-node {
     display: flex;
     flex-direction: column;
-    gap: 2.5rem;
-    max-width: 1200px;
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+    width: 100%;
+    max-width: 1000px;
+    min-height: auto;
     margin: 0 auto;
+    padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 4vw, 2rem);
 }
 
+/* Heading bar scales so the title never wraps badly */
+#Project-node .terminal-bar {
+    flex-wrap: wrap;
+    padding: clamp(0.75rem, 2vw, 1rem) clamp(1rem, 3vw, 1.5rem);
+}
+
+#Project-node .terminal-bar h2 {
+    font-size: clamp(1rem, 2.6vw, 1.75rem);
+    letter-spacing: clamp(1px, 0.3vw, 3px);
+    overflow-wrap: anywhere;
+}
+
+/* Projects on the left, System Log on the right */
 .project-flex-layout {
-    display: flex;
-    align-items: flex-start;
-    gap: 3rem;
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(240px, 1fr);
+    align-items: start;
+    gap: clamp(1.25rem, 3vw, 3rem);
     width: 100%;
 }
 
+/* Project cards sit in a grid: about 3 across on desktop, 2 on tablets, 1 on phones */
 .projects-column {
-    flex: 2;
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: clamp(1rem, 2vw, 1.5rem);
+    min-width: 0;
+    width: 100%;
 }
 
 .terminal-column {
-    flex: 1;
+    min-width: 0;
     position: sticky;
     top: calc(var(--header-height) + 1rem);
 }
 
+/* Cards */
 .project-node {
     position: relative;
     width: 100%;
-    padding: 2rem;
+    padding: clamp(1rem, 2.5vw, 1.5rem);
     overflow: hidden;
     color: #00DD22;
     background: rgba(0, 20, 0, 0.25);
@@ -368,30 +388,36 @@ section {
     height: 100%;
     background: linear-gradient(90deg, transparent, rgba(0, 255, 100, 0.2), transparent);
     transition: left 0.5s ease;
+    pointer-events: none;
 }
 
 .project-node:hover::before {
     left: 125%;
 }
 
+.project-node h3 {
+    margin-bottom: 0.75rem;
+    color: #00FF66;
+    font-size: clamp(1.1rem, 2vw, 1.35rem);
+}
+
 .project-node img {
+    display: block;
     width: 100%;
-    height: 250px;
+    height: auto;
+    max-height: 160px;
+    aspect-ratio: 16 / 9;
     margin: 1rem 0;
     object-fit: cover;
     border: 1px solid #005511;
     border-radius: 8px;
 }
 
-.project-node h3 {
-    margin-bottom: 1rem;
-    color: #00FF66;
-    font-size: 1.6rem;
-}
-
 .project-node p {
     margin-bottom: 1rem;
-    line-height: 1.7;
+    font-size: clamp(0.85rem, 1.4vw, 0.95rem);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
 }
 
 .project-node:hover {
@@ -403,30 +429,68 @@ section {
         0 0 10px rgba(51, 255, 102, 0.4),
         0 0 25px rgba(51, 255, 102, 0.3),
         0 0 50px rgba(51, 255, 102, 0.2);
-    animation: card-flicker 0.4s linear infinite;
 }
 
 .project-node:hover h3 {
     color: #ffffff;
-    animation: text-glitch 0.3s linear infinite;
+}
+
+/* Flashing effects only for people who have not asked for less motion */
+@media (prefers-reduced-motion: no-preference) {
+    .project-node:hover {
+        animation: card-flicker 0.4s linear infinite;
+    }
+
+    .project-node:hover h3 {
+        animation: text-glitch 0.3s linear infinite;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-node,
+    .project-node::before {
+        transition: none;
+    }
+
+    .project-node:hover {
+        transform: none;
+    }
 }
 
 /* Project GitHub buttons */
 .github-link {
     display: inline-block;
-    margin-top: 1rem;
+    margin-top: 0.5rem;
     padding: 0.8rem 1.2rem;
     color: #00FF66;
+    font-size: 0.95rem;
     text-decoration: none;
     border: 1px solid #00FF66;
     border-radius: 8px;
     transition: all 0.3s ease;
 }
 
-.github-link:hover {
+.github-link:hover,
+.github-link:focus-visible {
     background: #00FF66;
     color: #000;
     box-shadow: 0 0 15px #00FF66;
+}
+
+.github-link:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+
+/* Small screens: stack the System Log under the projects */
+@media (max-width: 800px) {
+    .project-flex-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .terminal-column {
+        position: static;
+    }
 }
 
 /* ==========================================
@@ -618,25 +682,6 @@ section {
 /* ==========================================
    RESPONSIVE
 ========================================== */
-
-@media (max-width: 900px) {
-    .project-flex-layout {
-        flex-direction: column;
-    }
-
-    .terminal-column {
-        position: static;
-        width: 100%;
-    }
-
-    .terminal-bar h2 {
-        font-size: 1.25rem;
-    }
-
-    .project-node {
-        padding: 1.5rem;
-    }
-}
 
 @media (max-width: 768px) {
     :root {

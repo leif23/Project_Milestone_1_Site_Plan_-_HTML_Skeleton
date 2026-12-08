@@ -78,119 +78,8 @@ document.querySelectorAll('.nav-link').forEach((link) => {
 });
 
 // ==========================================
-// 2. FORM VALIDATION
-// ==========================================
-const form = document.querySelector('.matrix-form');
-const formStatus = document.querySelector('#form-status');
-
-// Paste your Formspree form URL here, for example: 'https://formspree.io/f/abcdwxyz'
-// While it still says YOUR_FORM_ID, nothing is emailed (the form only shows the message).
-const FORM_ENDPOINT = 'https://formspree.io/f/YOUR_FORM_ID';
-
-const fields = [
-    { id: 'name', message: 'Please enter your name.' },
-    { id: 'email', message: 'Please enter your email address.', invalidMessage: 'Please enter a valid email address.' },
-    { id: 'subject', message: 'Please enter a subject.' },
-    { id: 'message', message: 'Please enter a message.' },
-];
-
-function showError(input, text) {
-    const error = document.querySelector('#' + input.id + '-error');
-    error.textContent = text;
-    input.setAttribute('aria-invalid', 'true');
-}
-
-function clearError(input) {
-    const error = document.querySelector('#' + input.id + '-error');
-    error.textContent = '';
-    input.removeAttribute('aria-invalid');
-}
-
-// Returns true if the field is valid, otherwise shows an error and returns false
-function validateField(field) {
-    const input = document.querySelector('#' + field.id);
-    const value = input.value.trim();
-
-    if (value === '') {
-        showError(input, field.message);
-        return false;
-    }
-    if (field.id === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
-        showError(input, field.invalidMessage);
-        return false;
-    }
-    clearError(input);
-    return true;
-}
-
-form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    formStatus.textContent = '';
-
-    let firstInvalid = null;
-    fields.forEach((field) => {
-        const ok = validateField(field);
-        if (!ok && !firstInvalid) {
-            firstInvalid = document.querySelector('#' + field.id);
-        }
-    });
-
-    if (firstInvalid) {
-        firstInvalid.focus(); // moves keyboard users to the first problem
-        return;
-    }
-
-    // Not connected yet: keep the old demo behavior so nothing looks broken
-    if (FORM_ENDPOINT.includes('YOUR_FORM_ID')) {
-        console.warn('Contact form is not connected to an email service yet.');
-        formStatus.textContent = '> TRANSMISSION_SENT: Thanks for reaching out!';
-        form.reset();
-        return;
-    }
-
-    // Send the message to Formspree, which emails it to you
-    const submitButton = form.querySelector('button[type="submit"]');
-    submitButton.disabled = true;
-    formStatus.textContent = '> Sending...';
-
-    try {
-        const response = await fetch(FORM_ENDPOINT, {
-            method: 'POST',
-            body: new FormData(form),
-            headers: { Accept: 'application/json' },
-        });
-        if (!response.ok) {
-            throw new Error('Form service responded with status ' + response.status);
-        }
-        formStatus.textContent = '> TRANSMISSION_SENT: Thanks for reaching out!';
-        form.reset();
-    } catch (error) {
-        formStatus.textContent = '> ERROR: Message could not be sent. Please try again later.';
-        console.error(error);
-    } finally {
-        submitButton.disabled = false;
-    }
-});
-
-// Clear the error automatically as soon as the user starts correcting the field
-fields.forEach((field) => {
-    const input = document.querySelector('#' + field.id);
-    input.addEventListener('input', () => {
-        if (input.getAttribute('aria-invalid') === 'true') {
-            clearError(input);
-        }
-    });
-
-    // Re-check the format when the user leaves the field
-    input.addEventListener('blur', () => {
-        if (input.value.trim() !== '') {
-            validateField(field);
-        }
-    });
-});
-
-// ==========================================
-// 3. API FETCH (bonus): GitHub profile card
+// 2. API FETCH: GitHub profile card
+//    (runs before the form code so a page without a form can never block it)
 // ==========================================
 const githubCard = document.querySelector('#github-card');
 
@@ -243,6 +132,121 @@ async function loadGitHubProfile(username) {
 loadGitHubProfile('leif23');
 
 // ==========================================
+// 3. FORM VALIDATION (only on pages that have the form)
+// ==========================================
+const form = document.querySelector('.matrix-form');
+
+if (form) {
+    const formStatus = document.querySelector('#form-status');
+
+    // Paste your Formspree form URL here, for example: 'https://formspree.io/f/abcdwxyz'
+    // While it still says YOUR_FORM_ID, nothing is emailed (the form only shows the message).
+    const FORM_ENDPOINT = 'https://formspree.io/f/YOUR_FORM_ID';
+
+    const fields = [
+        { id: 'name', message: 'Please enter your name.' },
+        { id: 'email', message: 'Please enter your email address.', invalidMessage: 'Please enter a valid email address.' },
+        { id: 'subject', message: 'Please enter a subject.' },
+        { id: 'message', message: 'Please enter a message.' },
+    ];
+
+    function showError(input, text) {
+        const error = document.querySelector('#' + input.id + '-error');
+        error.textContent = text;
+        input.setAttribute('aria-invalid', 'true');
+    }
+
+    function clearError(input) {
+        const error = document.querySelector('#' + input.id + '-error');
+        error.textContent = '';
+        input.removeAttribute('aria-invalid');
+    }
+
+    // Returns true if the field is valid, otherwise shows an error and returns false
+    function validateField(field) {
+        const input = document.querySelector('#' + field.id);
+        const value = input.value.trim();
+
+        if (value === '') {
+            showError(input, field.message);
+            return false;
+        }
+        if (field.id === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+            showError(input, field.invalidMessage);
+            return false;
+        }
+        clearError(input);
+        return true;
+    }
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        formStatus.textContent = '';
+
+        let firstInvalid = null;
+        fields.forEach((field) => {
+            const ok = validateField(field);
+            if (!ok && !firstInvalid) {
+                firstInvalid = document.querySelector('#' + field.id);
+            }
+        });
+
+        if (firstInvalid) {
+            firstInvalid.focus(); // moves keyboard users to the first problem
+            return;
+        }
+
+        // Not connected yet: keep the old demo behavior so nothing looks broken
+        if (FORM_ENDPOINT.includes('YOUR_FORM_ID')) {
+            console.warn('Contact form is not connected to an email service yet.');
+            formStatus.textContent = '> TRANSMISSION_SENT: Thanks for reaching out!';
+            form.reset();
+            return;
+        }
+
+        // Send the message to Formspree, which emails it to you
+        const submitButton = form.querySelector('button[type="submit"]');
+        submitButton.disabled = true;
+        formStatus.textContent = '> Sending...';
+
+        try {
+            const response = await fetch(FORM_ENDPOINT, {
+                method: 'POST',
+                body: new FormData(form),
+                headers: { Accept: 'application/json' },
+            });
+            if (!response.ok) {
+                throw new Error('Form service responded with status ' + response.status);
+            }
+            formStatus.textContent = '> TRANSMISSION_SENT: Thanks for reaching out!';
+            form.reset();
+        } catch (error) {
+            formStatus.textContent = '> ERROR: Message could not be sent. Please try again later.';
+            console.error(error);
+        } finally {
+            submitButton.disabled = false;
+        }
+    });
+
+    // Clear the error automatically as soon as the user starts correcting the field
+    fields.forEach((field) => {
+        const input = document.querySelector('#' + field.id);
+        input.addEventListener('input', () => {
+            if (input.getAttribute('aria-invalid') === 'true') {
+                clearError(input);
+            }
+        });
+
+        // Re-check the format when the user leaves the field
+        input.addEventListener('blur', () => {
+            if (input.value.trim() !== '') {
+                validateField(field);
+            }
+        });
+    });
+}
+
+// ==========================================
 // 4. ACTIVE NAV LINK (follows scroll + clicks)
 // ==========================================
 const navLinks = document.querySelectorAll('.nav-link');
@@ -280,3 +284,5 @@ navLinks.forEach((link) => {
         setActiveLink(link.getAttribute('href').slice(1));
     });
 });
+
+

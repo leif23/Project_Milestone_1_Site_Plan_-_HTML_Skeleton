@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Projects | Leif Portfolio</title>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="matrix-header">
+        <div class="logo">
+            <span class="system-status">●</span>
+            <!-- GitHub profile (filled in by script.js) -->
+            <div id="github-card" class="github-card" aria-live="polite"></div>
+            <!-- Only shown on phones, where the GitHub profile moves into the sidebar -->
+            <span class="logo-text">LEIF_PORTFOLIO</span>
+        </div>
+
+        <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">☰</button>
+        <nav class="matrix-nav" id="main-nav" aria-label="Main">
+            <button class="nav-close" type="button" aria-label="Close menu">✕</button>
+            <ul>
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="Projects.html" class="nav-link">Projects</a></li>
+                <li><a href="Contact.html" class="nav-link">Contact</a></li>
+            </ul>
+        </nav>
+
+        <!-- Dark overlay behind the mobile sidebar -->
+        <div class="nav-backdrop"></div>
+    </header>
+
+    <!-- PROJECTS SECTION -->
+    <section id="Project-node">
+
+        <!-- Terminal Header -->
+        <div class="terminal-bar">
+            <h2>// System_Archive: Deployments</h2>
+            <span class="window-dot red"></span>
+            <span class="window-dot yellow"></span>
+            <span class="window-dot green"></span>
+        </div>
+
+        <!-- Project cards (grid: about 3 across on desktop, 1 on phones) -->
+        <div class="projects-column">
+
+            <!-- Project 1 -->
+            <article class="project-node">
+                <h3>Kusina POS</h3>
+                <img src="https://via.placeholder.com/400x250" alt="">
+                <p>
+                    A Point of Sale application built for a local restaurant,
+                    designed to manage orders, inventory, and sales efficiently.
+                </p>
+                <p>
+                    <strong>Technologies Used:</strong>
+                    Python, Tkinter, MySQL
+                </p>
+            </article>
+
+            <!-- Project 2 -->
+            <article class="project-node">
+                <h3>Books</h3>
+                <img src="https://via.placeholder.com/400x250" alt="">
+                <p>
+                    A full-stack web application that allows users to manage
+                    favorite books and discover new titles.
+                </p>
+                <p>
+                    <strong>Technologies Used:</strong>
+                    Python, Flask, Django, MySQL
+                </p>
+                <p>
+                    This project showcases my backend development skills,
+                    database management, and web application design.
+                </p>
+                <a class="github-link" href="https://github.com/leif23/Books-Solo-Project" target="_blank" rel="noopener noreferrer">
+                    View on GitHub
+                </a>
+            </article>
+
+            <!-- Project 3 -->
+            <article class="project-node">
+                <h3>Graduating in Life</h3>
+                <img src="https://via.placeholder.com/400x250" alt="">
+                <p>
+                    An event-planning application designed for assisted living
+                    communities and senior centers.
+                </p>
+                <p>
+                    <strong>Technologies Used:</strong>
+                    HTML, CSS, Python, Flask, MySQL
+                </p>
+                <p>
+                    My contribution focused on database architecture,
+                    implementation, and data management.
+                </p>
+                <a class="github-link" href="https://github.com/etherealsaguaro/Graduating-In-Life" target="_blank" rel="noopener noreferrer">
+                    View on GitHub
+                </a>
+            </article>
+
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
